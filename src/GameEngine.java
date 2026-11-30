@@ -30,26 +30,45 @@ public class GameEngine {
     // The tile underneath the player must be preserved.
     private int underlyingTile = FLOOR;
 
+    /**
+     * Constructor
+     * @param board level to initialize
+     */
     public GameEngine(Board board) {
         this.board = board;
         findPlayer();
         findExit();
     }
 
+    /**
+     * Returns the number of coins a player has picked up
+     * @return number of coins the player has picked up
+     */
     public int getCoins() {
         return playerCoins;
     }
 
+    /**
+     * Returns the steps a player has taken
+     * @return Number of steps player took
+     */
     public int getSteps() {
         return playerSteps;
     }
 
+    /**
+     * Check if player has won the game
+     * @return true if game has been won, false if it has not (standing on exit tile)
+     */
     public boolean playerWins() {
         return exitRow != -1
                 && playerRow == exitRow
                 && playerCol == exitCol;
     }
 
+    /**
+     * Locates the players spawnpoint or current position and marks them with global variables to store coordinates
+     */
     private void findPlayer() {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLUMNS; c++) {
@@ -65,6 +84,9 @@ public class GameEngine {
         throw new IllegalArgumentException("The level has no player starting position.");
     }
 
+    /**
+     * Locates the exit tile and sets the exit Row and exit Col variables
+     */
     private void findExit() {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLUMNS; c++) {
@@ -81,6 +103,10 @@ public class GameEngine {
 
     /**
      * Moves the player one tile and applies a conveyor belt movement if needed.
+     * 
+     * @param dRow destination row
+     * @param dCol destination column
+     * @return returns true if the move succeeded and false if it did not
      */
     public boolean movePlayer(int dRow, int dCol) {
         if (Math.abs(dRow) + Math.abs(dCol) != 1) {
@@ -127,6 +153,13 @@ public class GameEngine {
         return true;
     }
 
+    /**
+     * Checks if the path is clear
+     * 
+     * @param row row to check
+     * @param col column to check
+     * @return wether or not path is clear (false or true)
+     */
     private boolean isPathClear(int row, int col) {
         if (row < 0 || row >= ROWS || col < 0 || col >= COLUMNS) {
             return false;
@@ -135,6 +168,12 @@ public class GameEngine {
         return board.getCell(row, col) != WALL;
     }
 
+    /**
+     * Method to move one tile
+     * 
+     * @param newRow new row to go to
+     * @param newCol new column to go to
+     */
     private void moveOneTile(int newRow, int newCol) {
         int destinationTile = board.getCell(newRow, newCol);
 

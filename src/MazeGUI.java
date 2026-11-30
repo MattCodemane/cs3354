@@ -38,7 +38,9 @@ public class MazeGUI extends JFrame {
         add(infoPanel, BorderLayout.NORTH);
         add(gamePanel, BorderLayout.CENTER);
 
-        // Keyboard controls for player movement.
+        /**
+         * Listens for keystrokes, and calls matching game engine commands
+         */
         addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {

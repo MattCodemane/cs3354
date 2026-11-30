@@ -17,21 +17,21 @@ Fix the following bugs and complete the required standard features:
 
 * Fix Coin Counter: The coin counter stays at zero. Update the text property of the corresponding JLabel using setText(). (DONE)
 
-* Fix Win Condition: The engine checks playerWins, but win detection fails. Fix logic so the game detects when the player reaches the goal.
+* Fix Win Condition: The engine checks playerWins, but win detection fails. Fix logic so the game detects when the player reaches the goal. (DONE)
 
-* Fix Score Calculation: Correct the end-of-game score calculation to use: (steps * -1) + (coins * 5).
+* Fix Score Calculation: Correct the end-of-game score calculation to use: (steps * -1) + (coins * 5). (DONE)
 
-* Code Documentation: Add standard Javadoc comments (/** ... */) to all classes and public methods in GameEngine.java and MazeGUI.java.
+* Code Documentation: Add standard Javadoc comments (/** ... */) to all classes and public methods in GameEngine.java and MazeGUI.java. (DONE)
 
 * Generate Javadoc: Export the HTML Javadoc documentation files into a /javadoc directory within your project.
 
-* Custom Levels: Create 2 additional solvable maze levels saved as .csv files using the project's standard grid format.
+* Custom Levels: Create 2 additional solvable maze levels saved as .csv files using the project's standard grid format. (DONE)
 
 ## Unique Custom Feature
 
 Each team must design and implement one unique feature not selected by any other team across all sections of the course.
 
-### Potential Feature Ideas
+### Potential Feature Ideas (DONE)
 
 * Step Limit: Impose a maximum step count before game over.
 
@@ -45,7 +45,7 @@ Each team must design and implement one unique feature not selected by any other
 
 * Pathfinding Hint: Add an item that highlights the shortest path to the exit.
 
-### Selection Procedure & Penalties
+### Selection Procedure & Penalties (DONE)
 
 - Reserve Your Idea: Post your feature concept in the dedicated Canvas Discussion thread.
 - Duplicate Rule: Check existing posts before posting. If your idea is already claimed by another team, you must design a different one

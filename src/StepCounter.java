@@ -1,5 +1,9 @@
 package mazeGame;
 
+/**
+ * Counts players steps
+ * StepCounter
+ */
 public class StepCounter {
 	private int steps;
 
